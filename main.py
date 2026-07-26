@@ -157,13 +157,7 @@ async def generate_script(request: Request):
     notes         = body.get("notes", "")
     channel       = body.get("channel", "")
     prompt_tmpl   = body.get("promptTemplate", "")
-    secret        = body.get("secret", "")
     claude_session = body.get("claudeSession", "").strip()  # sessionKey from the browser
-
-    # Auth check
-    app_secret = os.environ.get("APP_SECRET", "")
-    if not app_secret or secret != app_secret:
-        return JSONResponse({"error": "Unauthorized"}, status_code=401)
 
     if not url:
         return JSONResponse({"error": "Missing url"}, status_code=400)
