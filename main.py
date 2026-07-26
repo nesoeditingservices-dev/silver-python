@@ -137,6 +137,18 @@ async def health():
     return {"status": "ok", "service": "YTT Script Generator"}
 
 
+
+@app.post("/debug")
+async def debug(request: Request):
+    body = await request.json()
+    app_secret = os.environ.get("APP_SECRET", "")
+    return JSONResponse({
+        "received_secret": body.get("secret", ""),
+        "env_secret": app_secret,
+        "match": body.get("secret", "") == app_secret,
+        "env_secret_len": len(app_secret),
+        "received_secret_len": len(body.get("secret", ""))
+    })
 @app.post("/generate-script")
 async def generate_script(request: Request):
     body = await request.json()
